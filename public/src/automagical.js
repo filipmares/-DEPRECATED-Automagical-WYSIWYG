@@ -499,6 +499,12 @@ var automagical = (function(){
 	
 		initialize : function(){
 			
+			// Keep header and footer snapped to viewport boundaries when zooming
+			var _style = document.createElement('style');
+			_style.type = 'text/css';
+			_style.textContent = 'header, .header { position: fixed; top: 0; left: 0; right: 0; z-index: 10000; } footer, .footer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000; }';
+			document.head.appendChild(_style);
+
 			automagicalUI.initializeUI();
 			automagicalCss.initializeCssFunctionality();
 			
